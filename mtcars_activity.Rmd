@@ -53,20 +53,20 @@ Begin by installing and loading four libraries:
 ```{r libraries}
 
 # install libraries
-if(!require(knitr)){
-  install.packages("knitr", repos = "http://cran.us.r-project.org")
+if(!requireNamespace("knitr", quietly = TRUE)){
+  install.packages("knitr")
 }
 
-if(!require(rmarkdown)){
-  install.packages("rmarkdown", repos = "http://cran.us.r-project.org")
+if(!requireNamespace("rmarkdown", quietly = TRUE)){
+  install.packages("rmarkdown")
 }
 
-if(!require(here)){
-  install.packages("here", repos = "http://cran.us.r-project.org")
+if(!requireNamespace("here", quietly = TRUE)){
+  install.packages("here")
 }
 
-if(!require(ggplot2)){
-  install.packages("ggplot2", repos = "http://cran.us.r-project.org")
+if(!requireNamespace("ggplot2", quietly = TRUE)){
+  install.packages("ggplot2")
 }
 
 
