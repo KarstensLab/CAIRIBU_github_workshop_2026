@@ -1,0 +1,168 @@
+---
+title: "mtcars Tutorial: Worked Example"
+author: "Lisa Karstens PhD, Juliette Kudrick"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    toc: TRUE
+    toc_float: TRUE
+    theme: journal
+    highlight: kate
+    code_folding: hide
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+# Purpose
+
+This .html will walk learners through how to load the `mtcars` data set into 
+their workspace, inspect the data, and create a simple histogram.
+
+This activity can be completed as part of a workshop or 
+independently.
+
+# Step 1: Prep
+
+## Install and Load Libraries 
+
+Below, we install and load four libraries:
+
+* `knitr`and `rmarkdown`: Work together to enable knitting .Rmd files to .htmls
+* `here`: Makes it easier to access files. Allows others to reproduce your code more easily, by enabling the use of relative paths.
+* `ggplot2`: Enables high quality data visualizations.
+
+```{r libraries}
+
+# install libraries
+if(!requireNamespace("knitr", quietly = TRUE)){
+  install.packages("knitr")
+}
+
+if(!requireNamespace("rmarkdown", quietly = TRUE)){
+  install.packages("rmarkdown")
+}
+
+if(!requireNamespace("here", quietly = TRUE)){
+  install.packages("here")
+}
+
+if(!requireNamespace("ggplot2", quietly = TRUE)){
+  install.packages("ggplot2")
+}
+
+
+# load libraries into workspace
+library(knitr)
+library(rmarkdown)
+library(here)
+library(ggplot2)
+
+```
+
+## Load Data 
+
+Next, we load the `mtcars` dataset. This dataset is provided automatically with 
+R. However, we have also created a .csv file containing the data, if you want to
+gain practice loading files in yourself.
+
+**NOTE:** To see the metadata associated with this dataset, run `?mtcars` in
+a code chunk or in your console. This will provide you with information on what
+each variable in the dataset is.
+
+```{r data}
+
+## option 1: load from base R
+data <- mtcars
+
+```
+
+```{r data_option2, eval = FALSE}
+
+## option 2: load from external file
+data <- read.csv(here("mtcars_data.csv"), row.names = 1)
+
+```
+
+# Step 2: Understand the Data
+
+Now that we have the data in our workspace, we will complete some simple steps
+to help us understand what data we are working with.
+
+## What is the structure of the data?
+
+First, we look at the structure of the data:
+
+* What do the first few rows look like?
+* How many rows and columns are in the data?
+
+```{r}
+
+## what does the data look like?
+head(data)
+
+## how many rows?
+nrow(data)
+
+## how many columns?
+ncol(data)
+
+```
+
+## How do we summarize variables?
+
+Now that we understand the data structure a bit more, we can practice 
+summarizing variables with the `summary` and `table` functions.
+
+```{r}
+
+## summary statistics for the mpg variable:
+summary(data$mpg)
+
+## frequency table for the cyl variable:
+table(data$cyl)
+
+```
+
+# Step 3: Create a Plot of MPG Values
+
+For our final step, we will create a histogram of MPG values. To illustrate the 
+options available with R, we showcase two different ways to create this plot:
+
+* Using Base R plotting functions 
+* Using `ggplot2`
+
+While `ggplot2` code is a bit more complicated, you have more power in terms of
+what visualizations you can create and how you can customize different details.
+
+## Option 1: Base R 
+
+```{r}
+
+hist(data$mpg,
+     xlab = "Miles per Gallon",
+     main = "Histogram of Miles Per Gallon Values in mtcars", 
+     col = "lightblue")
+
+
+```
+
+## Option 2: ggplot2
+
+```{r}
+
+
+ggplot(data, aes(x = mpg)) +
+  geom_histogram(breaks = seq(10, 35, by = 5),
+                 fill = "lightblue", color = "gray20") +
+  labs(x = "Miles per Gallon", 
+       y = "Frequency", 
+       title = "Histogram of Miles per Gallon Values in mtcars") +
+  theme_bw() +
+  theme(plot.title = element_text(face = "bold", size = 14),
+        axis.title = element_text(face = "bold", size = 12))
+
+
+
+```
